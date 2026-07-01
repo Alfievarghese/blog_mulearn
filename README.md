@@ -39,6 +39,8 @@ npm run build
 npm run lint
 ```
 
+`npm run build` creates the static export in `out/`, which is what GitHub Pages deploys.
+
 ## Project Structure
 
 ```text
@@ -61,3 +63,15 @@ app/
 - Search: the archive filters instantly by query.
 - Tailwind UI: the interface is responsive and uses a custom visual system instead of default starter styling.
 - SEO/accessibility: pages include metadata, semantic structure, accessible labels, and keyboard-visible focus styles.
+
+## GitHub Pages
+
+The repo includes `.github/workflows/deploy-pages.yml` and exports a static site for GitHub Pages.
+
+Repository settings required:
+
+1. Go to GitHub `Settings -> Pages`.
+2. Set `Source` to `GitHub Actions`.
+3. Push to `main`.
+
+For the repository `blog_mulearn`, the site will publish under `/blog_mulearn/`.
