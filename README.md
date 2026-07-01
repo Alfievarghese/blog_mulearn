@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Blackline Blog
+
+A full-fledged Next.js blog application built for the muLearn blog challenge. The design intentionally avoids the usual generic SaaS gradient/card look: it uses an editorial layout, sharp black borders, paper-like texture, expressive serif headlines, compact UI typography, and high-contrast lime/coral accents.
+
+## Features
+
+- Server-rendered homepage content using the Next.js App Router
+- Dynamic article pages at `/posts/[slug]`
+- Typed blog post data with metadata, categories, excerpts, and article bodies
+- Client-side search across title, author, category, and excerpt
+- Category filters with active states
+- Save/read-later interaction state
+- Responsive Tailwind CSS layout for desktop and mobile
+- SEO metadata for the homepage and individual article routes
+- Accessible labels, semantic links, visible focus states, and readable contrast
+
+## Tech Stack
+
+- Next.js 16 App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- `next/font` for Fraunces and Space Grotesk
 
 ## Getting Started
 
-First, run the development server:
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+## Useful Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+app/
+  components/
+    blog-app.tsx      # interactive homepage surface
+    icons.tsx         # small inline SVG icon set
+  data/
+    posts.ts          # typed post data and mock async fetch helpers
+  posts/[slug]/
+    page.tsx          # dynamic article route
+  layout.tsx          # metadata and font setup
+  page.tsx            # SSR homepage entry
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Challenge Coverage
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- SSR: the homepage awaits `getPosts()` in a server component before rendering the blog UI.
+- Dynamic routing: each post is available through `/posts/[slug]`.
+- Search: the archive filters instantly by query.
+- Tailwind UI: the interface is responsive and uses a custom visual system instead of default starter styling.
+- SEO/accessibility: pages include metadata, semantic structure, accessible labels, and keyboard-visible focus styles.
